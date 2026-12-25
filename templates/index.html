@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Data Classification</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>AI-Based Data Classification</h1>
+        <p>Intelligent Machine Learning Classification System</p>
+    </header>
+
+    <section class="upload-card">
+
+        <h2>Upload Your Dataset</h2>
+
+        <p>Upload a CSV file to classify your data using AI.</p>
+
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="/classify"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <label>Select CSV Dataset</label>
+
+            <input type="file"
+                   name="file"
+                   accept=".csv"
+                   required>
+
+            <label>Enter Target Column Name</label>
+
+            <input type="text"
+                   name="target"
+                   placeholder="Example: category"
+                   required>
+
+            <button type="submit">
+                Classify Data
+            </button>
+
+        </form>
+
+    </section>
+
+    {% if accuracy is defined %}
+
+    <section class="result-card">
+
+        <h2>Classification Results</h2>
+
+        <div class="accuracy">
+            <h3>{{ accuracy }}%</h3>
+            <p>Model Accuracy</p>
+        </div>
+
+        <div class="details">
+            <p><strong>Total Records:</strong> {{ rows }}</p>
+            <p><strong>Categories:</strong>
+                {{ classes | join(', ') }}
+            </p>
+        </div>
+
+        <h3>Prediction Report</h3>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Actual Category</th>
+                        <th>Predicted Category</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in results %}
+                    <tr>
+                        <td>{{ item.actual }}</td>
+                        <td>{{ item.predicted }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+    <footer>
+        <p>AI-Based Data Classification System | Python & Machine Learning</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
